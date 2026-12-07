@@ -76,7 +76,7 @@ statement_list:
 
 statement:
     scalar_type IDENTIFIER '=' expression KARDO { $$ = ast_typed_binding($1, $2, $4); }
-  | scalar_type IDENTIFIER '{' parameter_list '}' function_body { $$ = ast_function($1, $2, $4, $6); }
+  | scalar_type IDENTIFIER '(' parameter_list ')' function_body { $$ = ast_function($1, $2, $4, $6); }
   | IDENTIFIER '=' expression KARDO { $$ = ast_binding(AST_ASSIGN, $1, $3); }
   | FEHRIST IDENTIFIER '[' NUMBER ']' KARDO { $$ = ast_array_decl($2, $4, NULL); }
   | FEHRIST IDENTIFIER '[' NUMBER ']' '=' '{' expression_list '}' KARDO { $$ = ast_array_decl($2, $4, $8); }
