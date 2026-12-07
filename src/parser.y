@@ -35,10 +35,15 @@ static Ast *program_root;
 %token ADAD HARF JUMLA ISHARIYA MUNTAQI FEHRIST KHALI SACH JHOOT
 %token AGAR WARNA JABTAK DIKHAO WAPIS KARDO
 %token LE GE EQ NE AND OR INVALID
+%token START_BODY END_BODY
 %type <root> program
 %type <node> statement_list statement block optional_else expression
 %type <node> expression_list argument_list parameter_list parameter
 %type <type> scalar_type
+
+
+%type <node> function_body
+
 
 %destructor { free($$); } <text>
 %destructor { ast_free($$); } <node>
@@ -53,9 +58,16 @@ static Ast *program_root;
 
 %%
 
+
 program:
     statement_list { program_root = $1; $$ = $1; }
 ;
+
+function_body:
+  START_BODY statement_list END_BODY {$$ = $2;}
+;
+
+
 
 statement_list:
     %empty { $$ = NULL; }
@@ -64,7 +76,7 @@ statement_list:
 
 statement:
     scalar_type IDENTIFIER '=' expression KARDO { $$ = ast_typed_binding($1, $2, $4); }
-  | scalar_type IDENTIFIER '(' parameter_list ')' block { $$ = ast_function($1, $2, $4, $6); }
+  | scalar_type IDENTIFIER '{' parameter_list '}' function_body { $$ = ast_function($1, $2, $4, $6); }
   | IDENTIFIER '=' expression KARDO { $$ = ast_binding(AST_ASSIGN, $1, $3); }
   | FEHRIST IDENTIFIER '[' NUMBER ']' KARDO { $$ = ast_array_decl($2, $4, NULL); }
   | FEHRIST IDENTIFIER '[' NUMBER ']' '=' '{' expression_list '}' KARDO { $$ = ast_array_decl($2, $4, $8); }
