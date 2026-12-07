@@ -78,6 +78,8 @@ static int parse_integer(const char *text, int *value) {
 "!="                     return NE;
 "&&"                     return AND;
 "||"                     return OR;
+"shuru"             return START_BODY;
+"khatam"               return END_BODY;
 [0-9]+\.[0-9]+           {
                              errno = 0;
                              yylval.floating = strtod(yytext, NULL);

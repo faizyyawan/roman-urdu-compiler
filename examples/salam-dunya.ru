@@ -1,0 +1,1 @@
+dikhao("hello world") kardo
